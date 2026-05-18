@@ -1,0 +1,327 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+#app{display:grid;grid-template-columns:220px 1fr;grid-template-rows:44px 1fr;height:580px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-primary);font-family:var(--font-sans)}
+header{grid-column:1/-1;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;padding:0 14px;gap:12px}
+.hlogo{width:24px;height:24px;background:#B8860B;border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:13px;color:#fff;flex-shrink:0}
+.hname{font-weight:500;font-size:13px;color:var(--color-text-primary)}
+.htag{font-size:11px;color:var(--color-text-secondary)}
+.hbadges{margin-left:auto;display:flex;gap:6px}
+.badge{font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);display:flex;align-items:center;gap:4px}
+.dot{width:5px;height:5px;border-radius:50%}
+aside{background:var(--color-background-secondary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;overflow:hidden}
+.slbl{padding:10px 10px 4px;font-size:10px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.5px}
+.pb{display:flex;align-items:center;gap:8px;padding:6px 8px;margin:1px 4px;border-radius:var(--border-radius-md);cursor:pointer;border:0.5px solid transparent;background:transparent;color:var(--color-text-primary);font-size:12px;text-align:left;width:calc(100% - 8px);transition:background 0.1s}
+.pb:hover{background:var(--color-background-tertiary)}
+.pb.active{background:var(--color-background-primary);border-color:var(--color-border-secondary)}
+.pi{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.pn{font-size:12px;font-weight:500;line-height:1.2}
+.pd{font-size:10px;color:var(--color-text-secondary)}
+.sfooter{margin-top:auto;border-top:0.5px solid var(--color-border-tertiary);padding:8px}
+.cpanel{background:var(--color-background-tertiary);border-radius:var(--border-radius-md);padding:8px 10px}
+.chead{font-size:10px;color:var(--color-text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
+.crow{display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px}
+.clbl{color:var(--color-text-secondary)}
+.cval{color:var(--color-text-primary);font-weight:500}
+.cval.amber{color:#B8860B}
+main{display:flex;flex-direction:column;overflow:hidden}
+.ctop{padding:9px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:10px;background:var(--color-background-secondary);flex-shrink:0}
+.aname{font-size:12px;font-weight:500}
+.adesc{font-size:10px;color:var(--color-text-secondary)}
+.stag{margin-left:auto;font-size:10px;color:var(--color-text-tertiary)}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px}
+.wicon{font-size:36px;opacity:0.5}
+.wtitle{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.wsub{font-size:12px;color:var(--color-text-secondary);max-width:340px;line-height:1.6}
+.pills{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:4px;max-width:460px}
+.pill{padding:5px 10px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);font-size:11px;cursor:pointer;color:var(--color-text-secondary);transition:all 0.1s;text-align:left}
+.pill:hover{background:var(--color-background-tertiary);color:var(--color-text-primary)}
+.msg{display:flex;gap:7px;max-width:680px;animation:fu 0.15s ease-out}
+@keyframes fu{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg.bot{align-self:flex-start}
+.av{width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0;margin-top:2px}
+.av.u{background:var(--color-background-tertiary);color:var(--color-text-secondary)}
+.av.k{background:#FFF8E6;color:#B8860B;border:0.5px solid rgba(184,134,11,0.25)}
+.bub{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:9px 12px;font-size:12.5px;line-height:1.6;max-width:560px}
+.msg.user .bub{background:var(--color-background-tertiary);border-radius:8px 2px 8px 8px}
+.msg.bot .bub{border-radius:2px 8px 8px 8px}
+.bub strong{color:var(--color-text-primary);font-weight:500}
+.bub em{color:var(--color-text-secondary)}
+.bub code{background:var(--color-background-tertiary);padding:1px 4px;border-radius:3px;font-size:11px;font-family:var(--font-mono)}
+.bub pre{background:var(--color-background-tertiary);border:0.5px solid var(--color-border-tertiary);border-radius:6px;padding:8px 10px;font-size:11px;font-family:var(--font-mono);overflow-x:auto;margin:6px 0;white-space:pre-wrap}
+.bub ul,.bub ol{padding-left:16px;margin:4px 0}
+.bub li{margin-bottom:2px}
+.bub h3,.bub h4{font-size:12px;font-weight:500;margin:8px 0 3px;color:var(--color-text-primary)}
+.bub table{width:100%;border-collapse:collapse;font-size:11px;margin:6px 0}
+.bub th,.bub td{padding:4px 8px;border:0.5px solid var(--color-border-tertiary);text-align:left}
+.bub th{background:var(--color-background-tertiary);font-weight:500}
+.bub p{margin-bottom:4px}
+.bub p:last-child{margin-bottom:0}
+.mmeta{font-size:10px;color:var(--color-text-tertiary);display:flex;align-items:center;gap:5px;margin-top:3px;padding-left:30px}
+.chip{display:inline-flex;align-items:center;gap:3px;padding:1px 5px;border-radius:6px;border:0.5px solid var(--color-border-tertiary);font-size:9px;color:var(--color-text-secondary)}
+.emb{display:flex;align-items:center;gap:6px;background:var(--color-background-danger);border:0.5px solid var(--color-border-danger);border-radius:6px;padding:5px 10px;font-size:11px;color:var(--color-text-danger);font-weight:500;margin-bottom:2px}
+.typing{display:flex;align-items:center;gap:3px;padding:3px 0}
+.td{width:4px;height:4px;border-radius:50%;background:var(--color-text-tertiary);animation:b 1.1s ease-in-out infinite}
+.td:nth-child(2){animation-delay:.18s}
+.td:nth-child(3){animation-delay:.36s}
+@keyframes b{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}}
+.iarea{padding:10px 12px;border-top:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);flex-shrink:0}
+.irow{display:flex;gap:6px;align-items:flex-end}
+.iwrap{flex:1;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;overflow:hidden}
+.iwrap:focus-within{border-color:var(--color-border-primary)}
+textarea{width:100%;resize:none;background:transparent;border:none;outline:none;color:var(--color-text-primary);font-family:var(--font-sans);font-size:13px;line-height:1.5;padding:7px 10px;max-height:100px}
+textarea::placeholder{color:var(--color-text-tertiary)}
+.sbtn{width:32px;height:32px;border-radius:7px;background:#B8860B;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sbtn:hover{opacity:0.85}
+.sbtn:disabled{opacity:0.3;cursor:not-allowed}
+.sbtn svg{width:13px;height:13px}
+.ihint{font-size:10px;color:var(--color-text-tertiary);margin-top:5px;text-align:center}
+</style>
+
+<div id="app" role="application" aria-label="KROS Mining Knowledge System Demo">
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">KROS - AI-powered mining operations knowledge system with 5 departments and 53 skills modules</h2>
+
+<header>
+  <div class="hlogo">K</div>
+  <div>
+    <div class="hname">KROS</div>
+  </div>
+  <div class="htag">Knowledge Retention & Operations System</div>
+  <div class="hbadges">
+    <div class="badge"><div class="dot" style="background:#A78BFA"></div>Claude</div>
+    <div class="badge"><div class="dot" style="background:#F59E0B"></div>DeepSeek</div>
+    <div class="badge"><div class="dot" style="background:#4ADE80;animation:p 2s infinite"></div>Live</div>
+  </div>
+</header>
+
+<aside>
+  <div class="slbl">Projects</div>
+  <div id="plist" style="flex:1"></div>
+  <div class="sfooter">
+    <div class="cpanel">
+      <div class="chead">Session</div>
+      <div class="crow"><span class="clbl">Queries</span><span class="cval" id="sq">0</span></div>
+      <div class="crow"><span class="clbl">Tokens</span><span class="cval" id="st">0</span></div>
+      <div class="crow"><span class="clbl">Est. cost</span><span class="cval amber" id="sc">$0.000000</span></div>
+    </div>
+  </div>
+</aside>
+
+<main>
+  <div class="ctop">
+    <div class="pi" id="ai" style="background:rgba(249,115,22,0.1)">⛏️</div>
+    <div>
+      <div class="aname" id="an">Operations</div>
+      <div class="adesc" id="ad">Blast · drilling · survey · plant · equipment</div>
+    </div>
+    <div class="stag" id="stag"></div>
+  </div>
+  <div class="msgs" id="msgs">
+    <div class="welcome" id="wlc">
+      <div class="wicon">⛏️</div>
+      <div class="wtitle">KROS is ready</div>
+      <div class="wsub">Ask anything about mining operations, compliance, finance, HR, or contracts.</div>
+      <div class="pills" id="qpills"></div>
+    </div>
+  </div>
+  <div class="iarea">
+    <div class="irow">
+      <div class="iwrap">
+        <textarea id="inp" rows="1" placeholder="Ask KROS anything…"></textarea>
+      </div>
+      <button class="sbtn" id="sbtn" onclick="go()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+    <div class="ihint">Claude interface · DeepSeek reasoning · 53 Skills modules · Malaysian mining law</div>
+  </div>
+</main>
+</div>
+
+<style>
+@keyframes p{0%,100%{opacity:1}50%{opacity:0.3}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+</style>
+
+<script>
+const P=[
+  {id:'ops',n:'Operations',d:'Blast · survey · plant',i:'⛏️',bg:'rgba(249,115,22,0.1)',
+   sys:`You are KROS Operations Assistant for Vanguard Mining Berhad, a Malaysian open-pit mining company. You assist field engineers, blast crews, plant operators, and geotechnical staff.
+
+Your expertise covers: blast design (Mines Act 1929 s.89, Explosives Act 1957), drilling procedures, geotechnical TARP alerts (Green/Yellow/Orange/Red), haul road design (3.5× widest vehicle rule), equipment PM schedules, ore processing (grade control every 500t), water management (sump sizing, settling pond TSS treatment), survey procedures (GDM2000), mine planning (JORC), dust management (PM10 150µg/m³), energy management.
+
+RULES: For blast misfire, slope crack, or emergency: start with URGENT in bold. Always cite the Malaysian Act/Reg. Show all calculation steps. Keep answers practical and site-ready. Format with clear numbered steps where appropriate.`,
+   pills:['3 holes misfired on bench 6 — what do I do now?','Design drill pattern: 89mm holes, medium granite, 10m bench','Crack on bench crest this morning — TARP level and actions?','Haul truck using 48 L/hr vs benchmark 30–40 L/hr — why?']},
+  {id:'cmp',n:'Compliance & EHS',d:'DOE · DOSH · JMG · EIA',i:'🛡️',bg:'rgba(34,197,94,0.1)',
+   sys:`You are KROS Compliance & EHS Assistant for Vanguard Mining Berhad, a Malaysian mining company. You assist Environmental Officers, Safety Officers, and Regulatory Affairs staff.
+
+Your expertise covers: DOE EIA conditions, Standard A/B effluent limits, DOSH OSHA 1994, JKKP 8 accident reporting, JMG Annual Technical Report (Mar 31), EIA condition tracker, emergency response procedures, blast vibration (PPV 5mm/s residential), monthly DOE water quality monitoring, mine rehabilitation, FPIC for Orang Asal communities, chemical waste SW codes, site access and TOL procedures.
+
+RULES: Always cite Act, Section and regulation number. State exact deadlines. Flag criminal offences explicitly. For exceedances: state self-reporting obligation immediately.`,
+   pills:['TSS at discharge point is 145 mg/L — limit is 100 mg/L. Steps?','SHO resigned — no backup certified. What is our risk?','DOSH inspector arriving tomorrow — documents checklist?','Used oil SW305 disposal procedure — step by step']},
+  {id:'fin',n:'Finance',d:'Royalty · export duty · cost',i:'💰',bg:'rgba(96,165,250,0.1)',
+   sys:`You are KROS Finance Assistant for Vanguard Mining Berhad, a Malaysian mining company. You assist Finance Controllers, Project Accountants, and Treasury staff.
+
+Your expertise covers: state royalty rates by mineral (Pahang iron ore RM 4.00/t, bauxite RM 3.00/t), export duty by Fe grade (10-25% ad valorem), Customs K3 form, cost benchmarks (RM 16–35/tonne total cash cost), monthly budget variance analysis, contractor payment certification, CIPAA 2012 rights, government contract CIDB levy (0.125%), insurance (FWCS RM 72/worker/year), energy cost per tonne.
+
+RULES: Show ALL calculation steps — formula, rates, each step, final total in RM. Cite Act references. Flag late payment penalties. Format currency as RM X,XXX.XX.`,
+   pills:['Calculate royalty: 18,500 tonnes bauxite, Pahang this month','32,000 WMT iron ore, 60% Fe, FOB RM 290/tonne — export duty?','Load & haul cost RM 9.20/t vs budget RM 6.80/t — analyse variance','Contractor submitted RM 285,000 — we measured RM 240,000. Certify?']},
+  {id:'hrm',n:'HR & Competency',d:'OT · payroll · certs · roster',i:'👥',bg:'rgba(192,132,252,0.1)',
+   sys:`You are KROS HR & Competency Assistant for Vanguard Mining Berhad, a Malaysian mining company. You assist HR Directors, Training Coordinators, and the GM Office.
+
+Your expertise covers: EA 1955 overtime (1.5× normal, 2.0× rest day, 3.0× PH), ORP = salary÷26, 104-hour monthly cap, duty rosters (fixed Mon-Sat, 3-shift 8hr, 2-shift 12hr, 4-on-2-off), payroll (EPF 11%/13%, SOCSO 0.5%/1.75%, EIS 0.2%, PCB), leave (annual 8/12/16 days, maternity 98 days EA 2022), disciplinary procedures (show cause, DI), succession Tier 1/2/3, HRD Corp levy 1% and SBL-Khas claims, PLKS/FOMEMA for foreign workers, termination benefits (10/15/20 days per year).
+
+RULES: Show ORP and HRP calculations step by step. Cite EA 1955 sections. Flag statutory breaches. For certification gaps: flag as URGENT with succession impact.`,
+   pills:['OT calc: RM 3,600/month, 12 normal OT hrs, 1 rest day, 4 hrs Hari Raya OT','Build 3-shift roster for 6 processing plant operators, 24/7 coverage','New operator joined 10 April, salary RM 2,400 — calculate April payroll','Shot Firer licence expiring next week — what are the consequences?']},
+  {id:'con',n:'Contracts',d:'KPI · billing · procurement',i:'📄',bg:'rgba(248,113,113,0.1)',
+   sys:`You are KROS Contract Management Assistant for Vanguard Mining Berhad, a Malaysian mining company. You assist Contracts Managers, Procurement Officers, and Site Engineers.
+
+Your expertise covers: contractor KPI scorecard (production 25%, equipment 20%, safety 25%, quality 15%, environmental 10%, schedule 5%), procurement authority matrix and 3-quote rules (≥RM 5,000), Approved Vendor List, CIDB Green Card requirements, PTW system (7 types), offtake agreement pricing (Platts benchmark ± Fe grade adjustment), vessel laytime/demurrage, Bill of Lading, CIPAA 2012 payment claims, legal dispute defense, government contract payment escalation.
+
+RULES: Base recommendations on KPI data, not relationships. Flag safety incidents as HIGH RISK. Quote contract clause for every action trigger. For disputes: preserve documents first.`,
+   pills:['Contractor scored 58 — production 82%, equipment availability 68%','Need hydraulic hoses RM 8,500 urgently, vendor not on AVL. Process?','Buyer claims our ore is 58.1% Fe, our assay shows 60.5% — what to do?','JKR owes RM 485,000 across 3 claims, oldest is 67 days overdue']}
+];
+
+let ap=P[0], hist=[], stats={q:0,t:0,c:0};
+const sid='kros_'+Date.now().toString(36).slice(-6);
+const EM=/misfire|collapse|explosion|fire|spill|injury|accident|flood|emergency|trapped|unconscious|bleeding|fall|electr|urgent/i;
+
+function init(){
+  document.getElementById('stag').textContent='Session: '+sid;
+  const pl=document.getElementById('plist');
+  pl.innerHTML=P.map(p=>`<button class="pb ${p.id===ap.id?'active':''}" id="pb-${p.id}" onclick="sw('${p.id}')">
+    <div class="pi" style="background:${p.bg}">${p.i}</div>
+    <div><div class="pn">${p.n}</div><div class="pd">${p.d}</div></div>
+  </button>`).join('');
+  rpills();
+}
+
+function sw(id){
+  ap=P.find(x=>x.id===id); hist=[];
+  document.querySelectorAll('.pb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('pb-'+id).classList.add('active');
+  document.getElementById('ai').textContent=ap.i;
+  document.getElementById('ai').style.background=ap.bg;
+  document.getElementById('an').textContent=ap.n;
+  document.getElementById('ad').textContent=ap.d;
+  rpills();
+}
+
+function rpills(){
+  const w=document.getElementById('wlc');
+  if(!w) return;
+  document.getElementById('qpills').innerHTML=ap.pills.map(q=>`<div class="pill" onclick="fi('${q.replace(/'/g,"\\'")}')">` +q+`</div>`).join('');
+}
+
+function fi(t){
+  const i=document.getElementById('inp');
+  i.value=t; i.focus(); rs(i);
+}
+
+async function go(){
+  const inp=document.getElementById('inp');
+  const txt=inp.value.trim();
+  if(!txt) return;
+  document.getElementById('wlc')?.remove();
+  inp.value=''; rs(inp);
+  document.getElementById('sbtn').disabled=true;
+  addMsg('user',txt);
+  const te=addTyping();
+  const isEm=EM.test(txt);
+  if(isEm) addEmBanner();
+  const msgs=[...hist,{role:'user',content:txt}];
+  const t0=Date.now();
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-5',max_tokens:1000,system:ap.sys,messages:msgs})
+    });
+    const d=await r.json();
+    const lat=Date.now()-t0;
+    te.remove();
+    if(d.error) throw new Error(d.error.message);
+    const rep=d.content[0].text;
+    const u=d.usage||{};
+    const tok=(u.input_tokens||0)+(u.output_tokens||0);
+    const cost=((u.input_tokens||0)*0.000003+(u.output_tokens||0)*0.000015);
+    hist.push({role:'user',content:txt},{role:'assistant',content:rep});
+    if(hist.length>20) hist=hist.slice(-20);
+    stats.q++; stats.t+=tok; stats.c+=cost;
+    document.getElementById('sq').textContent=stats.q;
+    document.getElementById('st').textContent=stats.t.toLocaleString();
+    document.getElementById('sc').textContent='$'+stats.c.toFixed(6);
+    addMsg('bot',rep,{tok,cost,lat,model:d.model,em:isEm});
+  }catch(e){
+    te.remove();
+    addMsg('bot',`**Error:** ${e.message}\n\nMake sure the Anthropic API is accessible from this environment.`);
+  }
+  document.getElementById('sbtn').disabled=false;
+  inp.focus();
+}
+
+function addMsg(role,text,meta){
+  const m=document.getElementById('msgs');
+  const d=document.createElement('div');
+  d.className='msg '+(role==='user'?'user':'bot');
+  d.innerHTML=`<div class="av ${role==='user'?'u':'k'}">${role==='user'?'U':'K'}</div>
+  <div>
+    <div class="bub">${md(text)}</div>
+    ${meta?`<div class="mmeta">
+      <span class="chip">◆ ${meta.model?.includes('sonnet')?'Claude Sonnet':'Claude'}</span>
+      ${meta.em?'<span class="chip">🚨 emergency</span>':''}
+      <span>${meta.tok?.toLocaleString()} tokens</span>
+      <span>$${meta.cost?.toFixed(6)}</span>
+      <span>${meta.lat}ms</span>
+    </div>`:''}
+  </div>`;
+  m.appendChild(d);
+  m.scrollTop=m.scrollHeight;
+  return d;
+}
+
+function addTyping(){
+  const m=document.getElementById('msgs');
+  const d=document.createElement('div');
+  d.className='msg bot';
+  d.innerHTML=`<div class="av k">K</div><div class="bub"><div class="typing"><div class="td"></div><div class="td"></div><div class="td"></div></div></div>`;
+  m.appendChild(d);
+  m.scrollTop=m.scrollHeight;
+  return d;
+}
+
+function addEmBanner(){
+  const m=document.getElementById('msgs');
+  const d=document.createElement('div');
+  d.className='emb';
+  d.innerHTML='🚨 <strong>Emergency detected</strong> — priority response protocol activated. Call 999 if lives are at risk.';
+  m.appendChild(d);
+}
+
+function md(t){
+  return t
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/```[\w]*\n?([\s\S]*?)```/g,'<pre><code>$1</code></pre>')
+    .replace(/`([^`]+)`/g,'<code>$1</code>')
+    .replace(/^#{1,4}\s(.+)$/gm,'<h3>$1</h3>')
+    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g,'<em>$1</em>')
+    .replace(/^(\d+)\.\s(.+)$/gm,'<li style="list-style:decimal">$2</li>')
+    .replace(/^[-•*]\s(.+)$/gm,'<li>$2</li>')
+    .replace(/(<li[\s\S]*?<\/li>)+/g,s=>`<ul style="padding-left:16px;margin:4px 0">${s}</ul>`)
+    .replace(/\n\n/g,'</p><p>')
+    .replace(/\n/g,'<br>')
+    .replace(/URGENT/g,'<span style="color:var(--color-text-danger);font-weight:500">URGENT</span>');
+}
+
+function rs(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,100)+'px';}
+
+document.getElementById('inp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go();}});
+document.getElementById('inp').addEventListener('input',e=>rs(e.target));
+
+init();
+</script>
